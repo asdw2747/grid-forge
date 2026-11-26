@@ -1,0 +1,58 @@
+[package]
+name = "grid-forge"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.95"
+authors = ["Prisma Chill"]
+license = "MIT"
+description = "Offline-first battle map overlay, prop/token assembler, and physical print-prep studio with pure-Rust JPEG XL support."
+readme = "README.md"
+repository = "https://github.com/asdw2747/grid-forge"
+homepage = "https://github.com/asdw2747/grid-forge"
+keywords = ["tabletop", "battle-map", "minis", "print", "egui"]
+categories = ["graphics", "gui"]
+
+[lib]
+name = "grid_forge"
+path = "src/lib.rs"
+
+[[bin]]
+name = "grid-forge"
+path = "src/main.rs"
+
+[dependencies]
+ab_glyph = "0.2.32"
+base64 = "0.22"
+eframe = { version = "0.37.0", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "links",
+    "wayland",
+    "x11",
+] }
+egui = "0.37.0"
+epaint_default_fonts = "0.37.0"
+jxl-oxide = { version = "0.12.6", features = ["moxcms"] }
+image = { version = "0.25.10", default-features = false, features = [
+    "jpeg",
+    "png",
+    "webp",
+] }
+png = "0.18.1"
+rfd = "0.18.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[build-dependencies]
+embed-resource = "3.0.12"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+codegen-units = 1

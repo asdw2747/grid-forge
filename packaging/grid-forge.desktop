@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=GridForge
+GenericName=Battle Map Print Studio
+Comment=Overlay props and tokens on battle maps and export 1:1 300 DPI print files
+Exec=grid-forge %f
+Icon=grid-forge
+Terminal=false
+Categories=Graphics;2DGraphics;Office;
+MimeType=application/x-gridforge;
+Keywords=tabletop;battle map;miniature;print;dnd;dungeondraft;
+StartupNotify=true

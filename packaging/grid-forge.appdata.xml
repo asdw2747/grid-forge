@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.prismachill.GridForge</id>
+  <name>GridForge</name>
+  <summary>Tabletop battle map overlay and physical print-prep studio</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      GridForge assembles loose PNG/JPEG XL props, miniature footprint tokens, and numbered GM
+      encounter pins over a battle map, then exports lossless 300 DPI Player and GM
+      Annotated PNG files with exact physical inch metadata for TableScale.
+    </p>
+    <p>
+      Calibrate a true one-inch grid, preview a 22x28 inch poster board or multi-sheet
+      Letter/A4 trim layout, and save human-readable .gforge projects with relative or
+      embedded assets.
+    </p>
+  </description>
+  <launchable type="desktop-id">grid-forge.desktop</launchable>
+  <developer_name>Prisma Chill</developer_name>
+  <url type="homepage">https://github.com/asdw2747/grid-forge</url>
+  <categories>
+    <category>Graphics</category>
+    <category>2DGraphics</category>
+    <category>Office</category>
+  </categories>
+  <keywords>
+    <keyword>tabletop</keyword>
+    <keyword>battle map</keyword>
+    <keyword>miniature</keyword>
+    <keyword>print</keyword>
+    <keyword>dungeondraft</keyword>
+  </keywords>
+  <content_rating type="oars-1.1"/>
+</component>
