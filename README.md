@@ -93,6 +93,13 @@ Windows static-CRT binary:
 cargo xwin build --release --target x86_64-pc-windows-msvc
 ```
 
+Linux AppImage:
+
+```bash
+./scripts/build-appimage.sh
+# dist/GridForge-1.0.0-x86_64.AppImage
+```
+
 `GridForge` sets `-C target-feature=+crt-static` for the MSVC target in `.cargo/config.toml`, so the resulting `grid-forge.exe` does not require a separately installed Visual C++ runtime.
 
 ### Full release pipeline
@@ -101,7 +108,14 @@ cargo xwin build --release --target x86_64-pc-windows-msvc
 ./scripts/build-release.sh
 ```
 
-This runs formatting, clippy, tests, both release builds, verifies the Windows executable has no dynamic VC runtime imports, and writes archives to `dist/`.
+This runs formatting, clippy, tests, both release builds, builds the AppImage, verifies the Windows executable has no dynamic VC runtime imports, and writes the release artifacts to `dist/`:
+
+```text
+dist/GridForge-1.0.0-x86_64.AppImage
+dist/GridForge-1.0.0-windows-x86_64.exe
+dist/GridForge-1.0.0-linux-x86_64.tar.gz
+dist/GridForge-1.0.0-windows-x86_64.zip
+```
 
 ## Design
 

@@ -9,7 +9,7 @@ windows_target="x86_64-pc-windows-msvc"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
-for tool in cargo cargo-xwin llvm-readobj tar zip; do
+for tool in cargo cargo-xwin appimagetool llvm-readobj tar zip; do
     if ! command -v "$tool" >/dev/null 2>&1; then
         echo "ERROR: required release tool '$tool' is not installed or not on PATH." >&2
         exit 1
@@ -24,6 +24,8 @@ echo "==> Tests"
 cargo test
 echo "==> Linux release"
 cargo build --release
+echo "==> Linux AppImage"
+./scripts/build-appimage.sh
 echo "==> Windows static-CRT release"
 cargo xwin build --release --target "$windows_target"
 
@@ -35,6 +37,7 @@ fi
 echo "Windows binary has no dynamic VC runtime imports."
 
 mkdir -p dist
+cp "$exe" "dist/GridForge-${version}-windows-x86_64.exe"
 linux_dir="$stage/gridforge-${version}-linux-x86_64"
 windows_dir="$stage/gridforge-${version}-windows-x86_64"
 mkdir -p "$linux_dir/assets" "$linux_dir/packaging" "$windows_dir"
